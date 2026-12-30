@@ -74,7 +74,7 @@ export function executable(words) {
 
 export function upgradesNpm(args) {
   const command = args.find((part) => !part.startsWith('-'));
-  if (!['i', 'install'].includes(command)
+  if (!['i', 'install', 'add'].includes(command)
     || !args.some((part) => ['-g', '--global', '--global=true'].includes(part))) return undefined;
   if (args.includes('npm@latest')) return 'latest';
   if (args.includes('npm') && !args.some((part) => /^--tag(?:=|$)/.test(part))) return 'bare';
