@@ -202,3 +202,12 @@ test('CLI emits JSON, Actions annotations, and distinct finding and usage exit c
   assert.equal(bad.status, 2);
   assert.match(bad.stderr, /Usage: ci-drift/);
 });
+
+test('npm add -g is the install alias, not a way to avoid the Node engine check', (t) => {
+  const yaml = fixture('neynar.yml').replace(/npm (?:install|i) /, 'npm add ');
+  assert.match(yaml, /npm add /);
+  const root = repo(t, { [workflow]: yaml });
+  const result = spawnSync(process.execPath, [cli, '--format', 'json', root], { encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stderr);
+  assert.ok(JSON.parse(result.stdout).some(finding => finding.id === 'npm-latest-on-old-node'));
+});
